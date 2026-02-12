@@ -373,6 +373,31 @@ footer {
     align-items: center;
 }
 
+.nav-close {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    color: #FFFFFF;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.nav-close svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+.nav-close:hover {
+    background-color: #E43719;
+    border-color: #E43719;
+}
+
 .nav-links a {
     font-size: 0.95rem;
     font-weight: 500;
@@ -466,7 +491,7 @@ footer {
     z-index: 3;
     pointer-events: none;
     mix-blend-mode: screen;
-    opacity: 0.9;
+    opacity: 0.7;
 }
 
 .hero-ether canvas {
@@ -1198,6 +1223,22 @@ section {
     }
 }
 
+@media (max-width: 992px) and (min-width: 577px) {
+    .services-grid > :last-child:nth-child(odd),
+    .features-grid > :last-child:nth-child(odd),
+    .packages-grid > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, 420px);
+    }
+
+    .branches-grid > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, 520px);
+    }
+}
+
 @media (max-width: 576px) {
     .branches-grid {
         grid-template-columns: 1fr;
@@ -1744,6 +1785,16 @@ section {
         transition: right var(--transition-normal);
         border-top: 1px solid rgba(255, 255, 255, 0.1);
         z-index: 999;
+    }
+
+    .nav-close-item {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.25rem;
+    }
+
+    .nav-close {
+        display: inline-flex;
     }
     
     .nav-links.active {
